@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mozilla - Internet for People, Not Profit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+           background-color: white;
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header */
+        header {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-size: cover;
+            color: rgb(0, 0, 0);
+            overflow: hidden;
+        }
+
+        .header-bg-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            border-radius: 15px;
+            opacity: 1;
+            pointer-events: none;
+        }
+
+    
+
+        .logo-container {
+            position: relative;
+            width:100%;
+            z-index: 2;
+            padding: 100px;
+            border-radius: 15px;
+        }
+
+        .mozilla-logo {
+            width: 300px;
+            height: auto;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .mozilla-logo:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #f7931e, #ff6b35);
+        }
+
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-element:nth-child(2) { top: 20%; right: 15%; animation-delay: 2s; }
+        .floating-element:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Products section */
+        .products-section {
+            background: rgba(255,255,255,0.95);
+            padding: 80px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .product-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover .product-icon {
+            transform: rotate(360deg);
+        }
+
+        .product-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Video section */
+        .video-section {
+            padding: 80px 0;
+            text-align: center;
+            color: white;
+        }
+
+        .video-container {
+            position: relative;
+            max-width: 800px;
+            margin: 40px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .demo-video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Interactive elements */
+        .interactive-section {
+            background: rgba(255,255,255,0.9);
+            padding: 80px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: scale(1.05);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.9);
+            color: white;
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #ff6b35;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .mozilla-logo {
+                width: 200px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #f7931e, #ff6b35);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating background elements -->
+    <div class="floating-element" style="width: 100px; height: 100px; background: rgba(255,255,255,0.1); border-radius: 50%;"></div>
+    <div class="floating-element" style="width: 150px; height: 150px; background: rgba(255,107,53,0.1); border-radius: 20px;"></div>
+    <div class="floating-element" style="width: 80px; height: 80px; background: rgba(247,147,30,0.1); border-radius: 50%;"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo-container">
+                <!-- Mozilla logo as SVG -->
+                <svg class="mozilla-logo" viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#ff6b35"/>
+                            <stop offset="100%" style="stop-color:#f7931e"/>
+                        </linearGradient>
+                    </defs>
+                    <text x="150" y="60" font-family="Arial, sans-serif" font-size="48" font-weight="bold" 
+                          text-anchor="middle" fill="url(#logoGradient)">Mozilla</text>
+                </svg>
+                <video class="header-bg-video" autoplay muted loop>
+                    <source src="https://dl.dropbox.com/scl/fi/4b2xq170yxc8ll35a0kqu/videoplayback-1.mp4?rlkey=hrqvmja4v4vi4yk22if4y15dg&st=c016cgvf&dl=0" type="video/mp4">
+                </video>
+                <h1 class="hero-title">Internet for People, Not Profit</h1>
+                <p class="hero-subtitle">Building a better internet with open source technology</p>
+                <a href="#products" class="cta-button">Explore Our Products</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="products-grid">
+                <div class="product-card" onclick="animateCard(this)">
+                    <div class="product-icon">🦊</div>
+                    <h3 class="product-name">Firefox Browser</h3>
+                    <p class="product-description">Fast, private, and secure web browser that puts you first. Block trackers and protect your privacy online.</p>
+                </div>
+                <div class="product-card" onclick="animateCard(this)">
+                    <div class="product-icon">📱</div>
+                    <h3 class="product-name">Firefox Mobile</h3>
+                    <p class="product-description">Browse privately on your phone or tablet with the mobile version of Firefox.</p>
+                </div>
+                <div class="product-card" onclick="animateCard(this)">
+                    <div class="product-icon">🔒</div>
+                    <h3 class="product-name">Mozilla VPN</h3>
+                    <p class="product-description">Protect your connection and hide your location with our fast, secure VPN service.</p>
+                </div>
+                <div class="product-card" onclick="animateCard(this)">
+                    <div class="product-icon">📧</div>
+                    <h3 class="product-name">Thunderbird</h3>
+                    <p class="product-description">Free email client that's easy to set up and customize with tons of great features.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="video-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">The Mozilla Mission</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9;">
+                Watch how we're building a better internet for everyone
+            </p>
+            <div class="video-container">
+                <!-- Using a placeholder video that represents Mozilla's mission -->
+                <video class="demo-video" controls poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'%3E%3Crect width='800' height='450' fill='%23ff6b35'/%3E%3Ctext x='400' y='225' font-family='Arial' font-size='48' fill='white' text-anchor='middle' dominant-baseline='middle'%3EMozilla Mission Video%3C/text%3E%3C/svg%3E">
+                    <source src="https://dl.dropbox.com/scl/fi/4b2xq170yxc8ll35a0kqu/videoplayback-1.mp4?rlkey=hrqvmja4v4vi4yk22if4y15dg&st=c016cgvf&dl=0" type="video/mp4">
+                    <p>Your browser doesn't support HTML5 video. Here's a <a href="#" style="color: #ff6b35;">link to the video</a> instead.</p>
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Stats Section -->
+    <section class="interactive-section">
+        <div class="container">
+            <h2 class="section-title">Mozilla by the Numbers</h2>
+            <div class="stats-container">
+                <div class="stat-item" onmouseenter="animateCounter(this, 250)">
+                    <div class="stat-number" data-target="250">0</div>
+                    <div class="stat-label">Million Active Users</div>
+                </div>
+                <div class="stat-item" onmouseenter="animateCounter(this, 20)">
+                    <div class="stat-number" data-target="20">0</div>
+                    <div class="stat-label">Years of Innovation</div>
+                </div>
+                <div class="stat-item" onmouseenter="animateCounter(this, 100)">
+                    <div class="stat-number" data-target="100">0</div>
+                    <div class="stat-label">Open Source Projects</div>
+                </div>
+                <div class="stat-item" onmouseenter="animateCounter(this, 50)">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Countries Worldwide</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">About Mozilla</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+                <a href="#">Blog</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <p>&copy; 2024 Mozilla Foundation. All rights reserved.</p>
+            <p style="margin-top: 10px; opacity: 0.7;">
+                Mozilla is a global non-profit dedicated to putting you in control of your online experience.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Product card animation
+        function animateCard(card) {
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                card.style.transform = 'translateY(-10px) scale(1.02)';
+            }, 150);
+        }
+
+        // Animated counter for stats
+        function animateCounter(element, target) {
+            const numberElement = element.querySelector('.stat-number');
+            const current = parseInt(numberElement.textContent);
+            
+            if (current !== target) {
+                let start = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    start += increment;
+                    if (start >= target) {
+                        numberElement.textContent = target + (target === 250 ? 'M+' : '+');
+                        clearInterval(timer);
+                    } else {
+                        numberElement.textContent = Math.floor(start);
+                    }
+                }, 30);
+            }
+        }
+
+        // Parallax scrolling effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelectorAll('.floating-element');
+            const speed = 0.5;
+
+            parallax.forEach(element => {
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Add intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.product-card, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Add dynamic background color change based on scroll
+        window.addEventListener('scroll', () => {
+            const scrollPercent = (window.pageYOffset / (document.body.scrollHeight - window.innerHeight)) * 100;
+            document.body.style.filter = `hue-rotate(${scrollPercent}deg)`;
+        });
+
+        // Easter egg: Konami code
+        let konamiCode = [];
+        const konamiSequence = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.keyCode);
+            if (konamiCode.length > konamiSequence.length) {
+                konamiCode.shift();
+            }
+            
+            if (JSON.stringify(konamiCode) === JSON.stringify(konamiSequence)) {
+                document.body.style.animation = 'rainbow 2s ease infinite';
+                setTimeout(() => {
+                    document.body.style.animation = '';
+                }, 5000);
+            }
+        });
+
+        // Add rainbow animation for easter egg
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes rainbow {
+                0% { filter: hue-rotate(0deg) saturate(1.5); }
+                25% { filter: hue-rotate(90deg) saturate(1.5); }
+                50% { filter: hue-rotate(180deg) saturate(1.5); }
+                75% { filter: hue-rotate(270deg) saturate(1.5); }
+                100% { filter: hue-rotate(360deg) saturate(1.5); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
